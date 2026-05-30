@@ -1,6 +1,5 @@
 import { useState } from "react";
 import api from "../services/api";
-import logo from "../assets/logo.jpg";
 import { Link, useNavigate } from "react-router-dom";
 
 const PERSONAS = [
@@ -100,7 +99,12 @@ const Register = () => {
     setLoading(true);
 
     try {
-      const { confirmPassword, ...submitData } = form;
+      const submitData = {
+        name: form.name,
+        email: form.email,
+        password: form.password,
+        role: form.role,
+      };
       await api.post("/auth/register", submitData);
       showToast("Registration successful! Redirecting to login...", "success");
       setTimeout(() => navigate("/login", { replace: true }), 1500);
@@ -113,12 +117,12 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-blue-50 via-white to-red-50 p-4">
       {toast && (
         <div
           className={`fixed top-6 right-6 z-50 flex items-center gap-3 rounded-xl border-l-4 px-6 py-4 shadow-2xl ${
             toast.type === "success"
-              ? "border-emerald-500 bg-emerald-50 text-emerald-800"
+              ? "border-blue-500 bg-blue-50 text-blue-800"
               : "border-red-500 bg-red-50 text-red-800"
           }`}
         >
@@ -130,29 +134,29 @@ const Register = () => {
       )}
 
       <div className="w-full max-w-md">
-        <div className="overflow-hidden rounded-2xl border border-slate-700 bg-white shadow-2xl">
-          <div className="h-32 bg-gradient-to-r from-teal-500 via-cyan-500 to-emerald-500" />
+        <div className="overflow-hidden rounded-2xl border border-blue-200 bg-white shadow-2xl">
+          <div className="h-32 bg-linear-to-r from-blue-600 via-red-600 to-blue-600" />
 
           <div className="relative px-6 py-8 md:px-8">
             <div className="-mt-20 mb-6 text-center">
-              <div className="inline-flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border-4 border-slate-100 bg-white shadow-lg">
-                <img src={logo} alt="Logo" className="h-20 w-20 object-contain" />
-              </div>
+              <Link to="/" className="inline-flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border-4 border-white bg-linear-to-br from-blue-600 to-red-600 shadow-lg hover:scale-110 transition-transform">
+                <span className="text-white font-bold text-4xl">T</span>
+              </Link>
             </div>
 
-            <p className="mb-2 text-center text-sm italic text-slate-500">
+            <p className="mb-2 text-center text-sm italic text-blue-600">
               Evolution is Constant
             </p>
-            <h1 className="mb-2 text-center text-3xl font-bold text-slate-900">
+            <h1 className="mb-2 text-center text-3xl font-bold text-gray-900">
               Create Account
             </h1>
-            <p className="mb-8 text-center text-sm text-slate-600">
+            <p className="mb-8 text-center text-sm text-gray-600">
               Choose a persona now. That role will control which dashboard opens after login.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <p className="mb-3 text-sm font-semibold text-slate-700">Select Persona</p>
+                <p className="mb-3 text-sm font-semibold text-gray-700">Select Persona</p>
                 <div className="grid gap-3">
                   {PERSONAS.map((persona) => {
                     const isActive = form.role === persona.value;
@@ -162,22 +166,22 @@ const Register = () => {
                         key={persona.value}
                         type="button"
                         onClick={() => handleRoleSelect(persona.value)}
-                        className={`rounded-xl border p-4 text-left transition ${
+                        className={`rounded-xl border p-4 text-left transition hover:scale-105 ${
                           isActive
-                            ? "border-teal-500 bg-teal-50 shadow-sm"
-                            : "border-slate-200 bg-slate-50 hover:border-slate-300"
+                            ? "border-blue-500 bg-blue-50 shadow-md"
+                            : "border-gray-200 bg-gray-50 hover:border-blue-300"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-3">
                           <div>
-                            <p className="font-semibold text-slate-900">{persona.title}</p>
-                            <p className="mt-1 text-xs text-slate-600">{persona.description}</p>
+                            <p className="font-semibold text-gray-900">{persona.title}</p>
+                            <p className="mt-1 text-xs text-gray-600">{persona.description}</p>
                           </div>
                           <span
                             className={`flex h-5 w-5 items-center justify-center rounded-full border text-xs font-bold ${
                               isActive
-                                ? "border-teal-500 bg-teal-500 text-white"
-                                : "border-slate-300 text-slate-400"
+                                ? "border-blue-500 bg-blue-500 text-white"
+                                : "border-gray-300 text-gray-400"
                             }`}
                           >
                             {isActive ? "✓" : ""}
@@ -233,15 +237,15 @@ const Register = () => {
                 error={errors.confirmPassword}
               />
 
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <p className="mb-3 text-xs font-semibold text-slate-700">
+                <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
+                <p className="mb-3 text-xs font-semibold text-gray-700">
                   Password Requirements:
                 </p>
-                <ul className="space-y-2 text-xs text-slate-600">
+                <ul className="space-y-2 text-xs text-gray-600">
                   <li className="flex items-center gap-2">
                     <div
                       className={`h-1.5 w-1.5 rounded-full ${
-                        form.password.length >= 6 ? "bg-emerald-500" : "bg-slate-300"
+                        form.password.length >= 6 ? "bg-blue-500" : "bg-gray-300"
                       }`}
                     />
                     At least 6 characters
@@ -249,7 +253,7 @@ const Register = () => {
                   <li className="flex items-center gap-2">
                     <div
                       className={`h-1.5 w-1.5 rounded-full ${
-                        /[A-Z]/.test(form.password) ? "bg-emerald-500" : "bg-slate-300"
+                        /[A-Z]/.test(form.password) ? "bg-blue-500" : "bg-gray-300"
                       }`}
                     />
                     One uppercase letter
@@ -257,7 +261,7 @@ const Register = () => {
                   <li className="flex items-center gap-2">
                     <div
                       className={`h-1.5 w-1.5 rounded-full ${
-                        /[0-9]/.test(form.password) ? "bg-emerald-500" : "bg-slate-300"
+                        /[0-9]/.test(form.password) ? "bg-blue-500" : "bg-gray-300"
                       }`}
                     />
                     One number
@@ -268,7 +272,7 @@ const Register = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-teal-500 to-emerald-500 py-3 font-bold text-white shadow-lg transition hover:from-teal-600 hover:to-emerald-600 disabled:cursor-not-allowed disabled:from-slate-400 disabled:to-slate-400"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-linear-to-r from-blue-600 to-red-600 py-3 font-bold text-white shadow-lg transition hover:from-blue-700 hover:to-red-700 hover:scale-105 hover:shadow-xl disabled:cursor-not-allowed disabled:from-gray-400 disabled:to-gray-400"
               >
                 {loading ? (
                   <>
@@ -282,16 +286,16 @@ const Register = () => {
 
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-slate-300" />
+                  <div className="w-full border-t border-gray-300" />
                 </div>
                 <div className="relative flex justify-center text-sm">
-                  <span className="bg-white px-2 text-slate-600">Already have an account?</span>
+                  <span className="bg-white px-2 text-gray-600">Already have an account?</span>
                 </div>
               </div>
 
               <Link
                 to="/login"
-                className="block w-full rounded-lg border-2 border-slate-300 py-3 text-center font-semibold text-slate-700 transition hover:border-teal-500 hover:text-teal-600"
+                className="block w-full rounded-lg border-2 border-blue-300 py-3 text-center font-semibold text-blue-600 transition hover:border-blue-600 hover:bg-blue-50 hover:scale-105"
               >
                 Sign In Instead
               </Link>
@@ -305,18 +309,18 @@ const Register = () => {
 
 const FormInput = ({ label, icon, error, ...props }) => (
   <div>
-    <label className="mb-2 block text-sm font-semibold text-slate-700">{label}</label>
+    <label className="mb-2 block text-sm font-semibold text-gray-700">{label}</label>
     <div className="relative">
-      <div className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">
+      <div className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-blue-400">
         {icon}
       </div>
       <input
         {...props}
         required
-        className={`w-full rounded-lg border-2 bg-white py-3 pl-10 pr-4 text-slate-900 outline-none transition ${
+        className={`w-full rounded-lg border-2 bg-white py-3 pl-10 pr-4 text-gray-900 outline-none transition hover:border-blue-300 ${
           error
             ? "border-red-500 focus:ring-2 focus:ring-red-500/20"
-            : "border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+            : "border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
         }`}
       />
     </div>
@@ -335,9 +339,9 @@ const PasswordInput = ({
   error,
 }) => (
   <div>
-    <label className="mb-2 block text-sm font-semibold text-slate-700">{label}</label>
+    <label className="mb-2 block text-sm font-semibold text-gray-700">{label}</label>
     <div className="relative">
-      <div className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">
+      <div className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-blue-400">
         L
       </div>
       <input
@@ -346,16 +350,16 @@ const PasswordInput = ({
         value={value}
         onChange={onChange}
         placeholder={placeholder}
-        className={`w-full rounded-lg border-2 bg-white py-3 pl-10 pr-16 text-slate-900 outline-none transition ${
+        className={`w-full rounded-lg border-2 bg-white py-3 pl-10 pr-16 text-gray-900 outline-none transition hover:border-blue-300 ${
           error
             ? "border-red-500 focus:ring-2 focus:ring-red-500/20"
-            : "border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+            : "border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
         }`}
       />
       <button
         type="button"
         onClick={() => setShow(!show)}
-        className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-500 hover:text-slate-700"
+        className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-blue-600 hover:text-blue-700"
       >
         {show ? "Hide" : "Show"}
       </button>
@@ -365,3 +369,4 @@ const PasswordInput = ({
 );
 
 export default Register;
+

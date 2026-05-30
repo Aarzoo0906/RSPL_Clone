@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Navigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import api from "../services/api";
 import { useAuth } from "../context/AuthContext";
 
@@ -16,7 +16,7 @@ const EmployeeDetails = () => {
       }
       setEmployee(res.data);
     });
-  }, [id]);
+  }, [id, user.id, user.role]);
 
   if (!employee) return <p>Loading...</p>;
 

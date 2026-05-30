@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { jwtDecode } from "jwt-decode";
 import api from "../services/api";
 
@@ -30,7 +30,7 @@ const getStoredUser = () => {
 
     const token = localStorage.getItem(TOKEN_KEY);
     return token ? normalizeUser(jwtDecode(token)) : null;
-  } catch (error) {
+  } catch {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
     return null;
@@ -53,7 +53,7 @@ export const AuthProvider = ({ children }) => {
     return normalizedUser;
   };
 
-  const syncCurrentUser = async () => {
+  const syncCurrentUser = useCallback(async () => {
     const token = localStorage.getItem(TOKEN_KEY);
 
     if (!token) {
@@ -63,17 +63,21 @@ export const AuthProvider = ({ children }) => {
     try {
       const { data } = await api.get("/auth/me");
       return persistUser(data);
-    } catch (error) {
+    } catch {
       localStorage.removeItem(TOKEN_KEY);
       localStorage.removeItem(USER_KEY);
       setUser(null);
       return null;
     }
-  };
+  }, []);
 
   useEffect(() => {
-    syncCurrentUser();
-  }, []);
+    const timeoutId = setTimeout(() => {
+      syncCurrentUser();
+    }, 0);
+
+    return () => clearTimeout(timeoutId);
+  }, [syncCurrentUser]);
 
   const login = async (authData) => {
     const token = typeof authData === "string" ? authData : authData?.token;

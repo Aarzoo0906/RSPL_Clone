@@ -5,12 +5,6 @@ import { Navigate } from "react-router-dom";
 
 const CreateUser = () => {
   const { user } = useAuth();
-
-  // Admin-only guard
-  if (!user || user.role !== "admin") {
-    return <Navigate to="/dashboard" />;
-  }
-
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
@@ -84,6 +78,10 @@ const CreateUser = () => {
       setLoading(false);
     }
   };
+
+  if (!user || user.role !== "admin") {
+    return <Navigate to="/dashboard" />;
+  }
 
   return (
     <div className="max-w-4xl bg-white p-6 rounded shadow">

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
 import { useAuth } from "../context/AuthContext";
-import logo from "../assets/logo.jpg";
 
 const getDashboardRoute = (role) => {
   const normalizedRole = typeof role === "string" ? role.toLowerCase() : "user";
@@ -55,25 +54,25 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-blue-50 via-white to-red-50 p-4">
       <div className="w-full max-w-md">
-        <div className="overflow-hidden rounded-2xl border border-slate-700 bg-white shadow-2xl">
-          <div className="h-32 bg-gradient-to-r from-teal-500 via-cyan-500 to-emerald-500" />
+        <div className="overflow-hidden rounded-2xl border border-blue-200 bg-white shadow-2xl">
+          <div className="h-32 bg-linear-to-r from-blue-600 via-red-600 to-blue-600" />
 
           <div className="relative px-6 py-8 md:px-8">
             <div className="-mt-20 mb-6 text-center">
-              <div className="inline-flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border-4 border-slate-100 bg-white shadow-lg">
-                <img src={logo} alt="Logo" className="h-20 w-20 object-contain" />
-              </div>
+              <Link to="/" className="inline-flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border-4 border-white bg-linear-to-br from-blue-600 to-red-600 shadow-lg hover:scale-110 transition-transform">
+                <span className="text-white font-bold text-4xl">T</span>
+              </Link>
             </div>
 
-            <p className="mb-2 text-center text-sm italic text-slate-500">
+            <p className="mb-2 text-center text-sm italic text-blue-600">
               Evolution is Constant
             </p>
-            <h1 className="mb-2 text-center text-3xl font-bold text-slate-900">
+            <h1 className="mb-2 text-center text-3xl font-bold text-gray-900">
               Welcome Back
             </h1>
-            <p className="mb-8 text-center text-sm text-slate-600">
+            <p className="mb-8 text-center text-sm text-gray-600">
               Sign in with your registered persona and we will open the correct dashboard.
             </p>
 
@@ -95,11 +94,11 @@ const Login = () => {
               />
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                <label className="mb-2 block text-sm font-semibold text-gray-700">
                   Password
                 </label>
                 <div className="relative">
-                  <div className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">
+                  <div className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-blue-400">
                     L
                   </div>
                   <input
@@ -108,13 +107,13 @@ const Login = () => {
                     value={form.password}
                     onChange={handleChange}
                     placeholder="Enter your password"
-                    className="w-full rounded-lg border-2 border-slate-300 bg-white py-3 pl-10 pr-16 text-slate-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+                    className="w-full rounded-lg border-2 border-gray-300 bg-white py-3 pl-10 pr-16 text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 hover:border-blue-300"
                     required
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-500 hover:text-slate-700"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-500 hover:text-blue-600"
                   >
                     {showPassword ? "Hide" : "Show"}
                   </button>
@@ -124,7 +123,7 @@ const Login = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-teal-500 to-emerald-500 py-3 font-bold text-white shadow-lg transition hover:from-teal-600 hover:to-emerald-600 disabled:cursor-not-allowed disabled:from-slate-400 disabled:to-slate-400"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-linear-to-r from-blue-600 to-red-600 py-3 font-bold text-white shadow-lg transition hover:from-blue-700 hover:to-red-700 hover:scale-105 hover:shadow-xl disabled:cursor-not-allowed disabled:from-gray-400 disabled:to-gray-400"
               >
                 {loading ? (
                   <>
@@ -138,16 +137,16 @@ const Login = () => {
 
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-slate-300" />
+                  <div className="w-full border-t border-gray-300" />
                 </div>
                 <div className="relative flex justify-center text-sm">
-                  <span className="bg-white px-2 text-slate-600">Need an account?</span>
+                  <span className="bg-white px-2 text-gray-600">Need an account?</span>
                 </div>
               </div>
 
               <Link
                 to="/register"
-                className="block w-full rounded-lg border-2 border-slate-300 py-3 text-center font-semibold text-slate-700 transition hover:border-teal-500 hover:text-teal-600"
+                className="block w-full rounded-lg border-2 border-blue-300 py-3 text-center font-semibold text-blue-600 transition hover:border-blue-600 hover:bg-blue-50 hover:scale-105"
               >
                 Create Account
               </Link>
@@ -161,18 +160,19 @@ const Login = () => {
 
 const FormInput = ({ label, icon, ...props }) => (
   <div>
-    <label className="mb-2 block text-sm font-semibold text-slate-700">{label}</label>
+    <label className="mb-2 block text-sm font-semibold text-gray-700">{label}</label>
     <div className="relative">
-      <div className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">
+      <div className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-blue-400">
         {icon}
       </div>
       <input
         {...props}
         required
-        className="w-full rounded-lg border-2 border-slate-300 bg-white py-3 pl-10 pr-4 text-slate-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+        className="w-full rounded-lg border-2 border-gray-300 bg-white py-3 pl-10 pr-4 text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 hover:border-blue-300"
       />
     </div>
   </div>
 );
 
 export default Login;
+

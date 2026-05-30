@@ -1,21 +1,15 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import api from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import { Navigate } from "react-router-dom";
 
 const MyHistory = () => {
   const { user } = useAuth();
-
-  // Only User allowed
-  if (user.role !== "user") {
-    return <Navigate to="/dashboard" />;
-  }
-
   const [electricity, setElectricity] = useState([]);
   const [deductions, setDeductions] = useState([]);
   const [profile, setProfile] = useState(null);
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     const [eRes, dRes, pRes] = await Promise.all([
       api.get("/electricity/my"),
       api.get("/deductions/my"),
@@ -25,11 +19,19 @@ const MyHistory = () => {
     setElectricity(eRes.data);
     setDeductions(dRes.data);
     setProfile(pRes.data);
-  };
+  }, []);
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    const timeoutId = setTimeout(() => {
+      fetchData();
+    }, 0);
+
+    return () => clearTimeout(timeoutId);
+  }, [fetchData]);
+
+  if (!user || user.role !== "user") {
+    return <Navigate to="/dashboard" />;
+  }
 
   return (
     <div className="space-y-6">
@@ -67,7 +69,7 @@ const MyHistory = () => {
               <tr key={e._id} className="border-t">
                 <td className="p-2">{e.month}</td>
                 <td>{e.totalUnits}</td>
-                <td>₹ {e.electricityAmount}</td>
+                <td>Rs. {e.electricityAmount}</td>
               </tr>
             ))}
           </tbody>
@@ -91,10 +93,10 @@ const MyHistory = () => {
             {deductions.map((d) => (
               <tr key={d._id} className="border-t">
                 <td className="p-2">{d.month}</td>
-                <td>₹ {d.rent}</td>
-                <td>₹ {d.electricity}</td>
+                <td>Rs. {d.rent}</td>
+                <td>Rs. {d.electricity}</td>
                 <td className="font-semibold">
-                  ₹ {d.totalDeduction}
+                  Rs. {d.totalDeduction}
                 </td>
               </tr>
             ))}

@@ -102,7 +102,7 @@ const Employees = () => {
       setError("");
       exportToExcel(employees, "Employees_Report");
       setMessage("Employees exported successfully");
-    } catch (error) {
+    } catch {
       setError("Failed to export employees");
     }
   };
@@ -183,7 +183,7 @@ const Employees = () => {
                           className={`rounded px-3 py-1 text-sm font-medium text-white transition ${
                             emp.isActive
                               ? "bg-amber-500 hover:bg-amber-600"
-                              : "bg-emerald-600 hover:bg-emerald-700"
+                              : "bg-blue-600 hover:bg-blue-700"
                           } disabled:opacity-70`}
                         >
                           {activeActionId === emp._id
